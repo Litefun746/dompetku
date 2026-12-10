@@ -377,14 +377,179 @@ button, input, select { font-family: inherit; }
   cursor: pointer; padding: 0; font-size: 13.5px;
 }
 
-.view { display: none; animation: fadeIn .18s ease; }
+.view { display: none; animation: fadeIn .22s ease; }
 .view.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ================= SPLASH & OPENING ANIMATIONS ================= */
+.splash {
+  position: fixed; inset: 0; z-index: 200;
+  background: linear-gradient(145deg, #064e49 0%, #0f766e 48%, #0d9488 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #fff; overflow: hidden;
+  transition: opacity .48s cubic-bezier(0.4, 0, 0.2, 1), transform .48s cubic-bezier(0.4, 0, 0.2, 1), visibility .48s;
+}
+.splash.hide {
+  opacity: 0; transform: scale(1.07); visibility: hidden; pointer-events: none;
+}
+.splash-orb {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.28) 0%, rgba(20, 184, 166, 0) 70%);
+}
+.splash-orb.o1 { width: 320px; height: 320px; top: -80px; right: -80px; animation: orbFloat 4s ease-in-out infinite alternate; }
+.splash-orb.o2 { width: 280px; height: 280px; bottom: -70px; left: -70px; animation: orbFloat 4s ease-in-out 1s infinite alternate-reverse; }
+
+.splash-logo-wrap {
+  position: relative; width: 124px; height: 124px;
+  display: grid; place-items: center; margin-bottom: 18px;
+}
+.splash-ring {
+  position: absolute; inset: 0; border-radius: 36px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  animation: ringPulse 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.splash-icon-box {
+  width: 108px; height: 108px; border-radius: 32px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  display: grid; place-items: center;
+  transform: scale(0.4); opacity: 0;
+  animation: walletPop .62s cubic-bezier(0.34, 1.56, 0.64, 1) .05s forwards;
+}
+.sp-card {
+  transform: translateY(14px); opacity: 0;
+  animation: cardPeek .48s cubic-bezier(0.22, 1, 0.36, 1) .32s forwards;
+}
+.sp-coin {
+  transform: translateY(-42px) scale(0.7); opacity: 0;
+  animation: coinDrop .58s cubic-bezier(0.34, 1.45, 0.64, 1) .42s forwards;
+}
+.sp-clasp {
+  transform: translateX(14px); opacity: 0;
+  animation: claspSlide .4s cubic-bezier(0.22, 1, 0.36, 1) .56s forwards;
+}
+.sp-sparkle {
+  transform-origin: 83px 26px; transform: scale(0); opacity: 0;
+  animation: sparklePop .55s ease-out .78s forwards;
+}
+
+.splash-title {
+  margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.6px;
+  opacity: 0; transform: translateY(14px);
+  animation: textRise .5s cubic-bezier(0.22, 1, 0.36, 1) .28s forwards;
+}
+.splash-sub {
+  margin: 6px 0 26px; font-size: 13.5px; color: rgba(204, 251, 241, 0.9); font-weight: 500;
+  opacity: 0; transform: translateY(12px);
+  animation: textRise .5s cubic-bezier(0.22, 1, 0.36, 1) .4s forwards;
+}
+.splash-loader {
+  width: 130px; height: 5px; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18); overflow: hidden;
+  opacity: 0; animation: textRise .4s ease .45s forwards;
+}
+.splash-loader > i {
+  display: block; height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, #99f6e4, #ffffff);
+  animation: loaderSweep 1.25s cubic-bezier(0.65, 0, 0.35, 1) .35s forwards;
+}
+
+/* Dashboard Staggered Entrance */
+.app.intro-wait .hero > *,
+.app.intro-wait .summary-grid,
+.app.intro-wait #view-home > *,
+.app.intro-wait .bottom-nav {
+  opacity: 0;
+}
+.app.intro-go .hero > * {
+  animation: enterDown .52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.app.intro-go .summary-grid {
+  animation: enterUp .55s cubic-bezier(0.22, 1, 0.36, 1) .07s both;
+}
+.app.intro-go #budgetCard {
+  animation: enterUp .55s cubic-bezier(0.22, 1, 0.36, 1) .14s both;
+}
+.app.intro-go .search-bar,
+.app.intro-go .pills {
+  animation: enterUp .55s cubic-bezier(0.22, 1, 0.36, 1) .2s both;
+}
+.app.intro-go #txList {
+  animation: enterUp .58s cubic-bezier(0.22, 1, 0.36, 1) .26s both;
+}
+.app.intro-go .bottom-nav {
+  animation: navRise .5s cubic-bezier(0.22, 1, 0.36, 1) .1s both;
+}
+.app.intro-go .fab {
+  animation: fabSpring .6s cubic-bezier(0.34, 1.56, 0.64, 1) .26s both;
+}
+
+@keyframes walletPop { to { transform: scale(1); opacity: 1; } }
+@keyframes cardPeek { to { transform: translateY(0); opacity: 1; } }
+@keyframes coinDrop {
+  0% { transform: translateY(-42px) scale(0.7); opacity: 0; }
+  65% { transform: translateY(3px) scale(1.04); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes claspSlide { to { transform: translateX(0); opacity: 1; } }
+@keyframes sparklePop {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1.25) rotate(25deg); opacity: 1; }
+  100% { transform: scale(0.9) rotate(45deg); opacity: 0.85; }
+}
+@keyframes ringPulse {
+  0% { transform: scale(0.88); opacity: 0.75; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+@keyframes orbFloat { from { transform: translate(0, 0); } to { transform: translate(16px, 20px); } }
+@keyframes textRise { to { opacity: 1; transform: translateY(0); } }
+@keyframes loaderSweep { to { width: 100%; } }
+@keyframes enterUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes enterDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes navRise { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fabSpring { from { opacity: 0; transform: scale(0.3) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .splash, .splash *, .app.intro-go * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
 </style>
 </head>
 <body>
 
-<div class="app">
+<!-- ANIMATED OPENING SPLASH SCREEN -->
+<div class="splash" id="splash" onclick="dismissSplash()">
+  <div class="splash-orb o1"></div>
+  <div class="splash-orb o2"></div>
+  <div class="splash-logo-wrap">
+    <div class="splash-ring"></div>
+    <div class="splash-icon-box">
+      <svg width="74" height="74" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Peeking Card -->
+        <rect class="sp-card" x="28" y="24" width="56" height="28" rx="8" fill="#99f6e4"/>
+        <!-- Dropping Gold Coin -->
+        <g class="sp-coin">
+          <circle cx="68" cy="29" r="14" fill="#fbbf24"/>
+          <circle cx="68" cy="29" r="10" fill="#f59e0b"/>
+        </g>
+        <!-- Sparkle -->
+        <path class="sp-sparkle" d="M83 18L85 24L91 26L85 28L83 34L81 28L75 26L81 24Z" fill="#fde68a"/>
+        <!-- Wallet Body -->
+        <rect x="18" y="38" width="80" height="58" rx="15" fill="#ffffff"/>
+        <!-- Wallet Clasp -->
+        <g class="sp-clasp">
+          <rect x="68" y="56" width="36" height="22" rx="9" fill="#14b8a6"/>
+          <circle cx="78" cy="67" r="4.5" fill="#ffffff"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <h1 class="splash-title">DompetKu</h1>
+  <p class="splash-sub">Kelola uangmu lebih rapi &amp; cerdas</p>
+  <div class="splash-loader"><i></i></div>
+</div>
+
+<div class="app intro-wait" id="appRoot">
   <!-- HEADER -->
   <header class="hero">
     <div class="topbar">
@@ -1179,9 +1344,50 @@ function resetAllData() {
   }
 }
 
+/* Opening Splash & Balance Count-Up Animation */
+let splashDismissed = false;
+
+function animateNumber(el, target, formatter, duration = 700) {
+  if (prefs.hide || target === 0) {
+    el.textContent = prefs.hide ? (el.id === 'totalSaldo' ? 'Rp •••••••' : 'Rp •••••') : formatter(0);
+    return;
+  }
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - p, 4); // easeOutQuart
+    el.textContent = formatter(Math.round(target * eased));
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function dismissSplash() {
+  if (splashDismissed) return;
+  splashDismissed = true;
+  const sp = $('splash');
+  const app = $('appRoot');
+  if (sp) sp.classList.add('hide');
+  if (app) {
+    app.classList.remove('intro-wait');
+    app.classList.add('intro-go');
+    setTimeout(() => app.classList.remove('intro-go'), 950);
+  }
+  // Roll up hero numbers smoothly on entrance
+  const totalBal = data.reduce((s, d) => s + (d.type === 'in' ? d.amt : -d.amt), 0);
+  const monthTx = data.filter(d => d.date && d.date.startsWith(activeMonth));
+  const mIn = monthTx.filter(d => d.type === 'in').reduce((s, d) => s + d.amt, 0);
+  const mOut = monthTx.filter(d => d.type === 'out').reduce((s, d) => s + d.amt, 0);
+  animateNumber($('totalSaldo'), totalBal, signedRp, 750);
+  animateNumber($('monthIn'), mIn, rp, 680);
+  animateNumber($('monthOut'), mOut, rp, 680);
+  setTimeout(() => { if (sp && sp.parentNode) sp.remove(); }, 550);
+}
+
 /* Init */
 applyTheme();
 renderAll();
+setTimeout(dismissSplash, 1600);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>

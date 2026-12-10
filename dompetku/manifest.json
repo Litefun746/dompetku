@@ -1,5 +1,5 @@
 {
-  "id": "/index.html",
+  "id": "./index.html",
   "name": "DompetKu — Catatan Keuangan",
   "short_name": "DompetKu",
   "description": "Aplikasi pencatatan keuangan pribadi yang ringan, modern, dan bisa dipakai offline.",
